@@ -25,7 +25,7 @@ Celem aplikacji jest rozpoznawanie gestów dłoni w czasie rzeczywistym. Zakres 
 | ONNX Runtime | uruchamianie klasyfikatorów |
 
 ## Architektura
-Aplikacja została podzielona na warstwy (foldery) w zależności od pełnionej funkcji. Folder `view` zawiera interfejs, `data` obsługuje klatki i dane, `classifie` modele oraz `utils` przetwarzanie, zapis i rysowanie punktów dłoni.
+Aplikacja została podzielona na warstwy (foldery) w zależności od pełnionej funkcji. Folder `view` zawiera interfejs, `data` obsługuje klatki i dane, `classifier` modele oraz `utils` przetwarzanie, zapis i rysowanie punktów dłoni.
 
 ## Przepływ danych
 Od każdego punktu dłoni, odejmowane są współrzędne nadgarstka, dzięki czemu cechy nie zależą od położenia dłoni w kadrze.
@@ -35,6 +35,7 @@ p'_i = p_i - p_0,
 
 ## Klasyfikatory
 | Model | Zasada działania |
+| --- | --- |
 | SVM | Wyznaczenie granic klas z możliwie dużym marginesem |
 | k-NN | Przypisuje klasę na podstawie najbliższych próbek | 
 | Random Forest | Łączy wiele drzew decyzyjnych |
@@ -59,12 +60,12 @@ Modele są przygotowane poza aplikacją (`App_training_script`) i wczytywane w f
    - `assetsModel/svm_model.onnx`
    - `assetsModel/knn_model.onnx`
    - `assetsModel/randomForest_model.onnx`
-3. Uruchom aplikację na telefonie
-4. Zezwól na dostęp do kamery
+3. Uruchom aplikację na telefonie z Androidem 10 lub nowszym.
+4. Zezwól na dostęp do kamery.
 
 ## Obsługa aplikacji
 **Rozpoznawanie gestów:** Wybierz model i pokaż dłoń do kamery.
-**Zbieranie danych:** Wybierz osobą oraz gest w prawym górnym rogu ekranu, a potem naciśnij przycisk nagrywania (ponownie wciśnięcie kończy zapisywanie).
+**Zbieranie danych:** Wybierz osobą w prawym górnym rogu ekranu oraz gest na dolnym pasku, a potem naciśnij przycisk nagrywania (ponownie wciśnięcie kończy zapisywanie).
 Dane trafiają do pliku: 
 ```
 Android/data/com.example.gesturerecognition/files/Download/gesture_data.csv
