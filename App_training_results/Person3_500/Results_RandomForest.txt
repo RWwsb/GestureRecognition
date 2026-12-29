@@ -1,0 +1,43 @@
+Parameters:
+Estimators: 100
+Model Random State: 42
+
+Accuracy: 0.8207920792079207
+Classes:
+['fist' 'ok' 'open_hand' 'peace' 'thumb_up']
+Confusion Matrix:
+[[172   1   0   1  28]
+ [  0 187  16   1   0]
+ [  0   4 197   0   0]
+ [  0   0 120  81   0]
+ [  0  10   0   0 192]]
+Classification Report:
+              precision    recall  f1-score   support
+
+        fist       1.00      0.85      0.92       202
+          ok       0.93      0.92      0.92       204
+   open_hand       0.59      0.98      0.74       201
+       peace       0.98      0.40      0.57       201
+    thumb_up       0.87      0.95      0.91       202
+
+    accuracy                           0.82      1010
+   macro avg       0.87      0.82      0.81      1010
+weighted avg       0.87      0.82      0.81      1010
+
+Training Data
+gesture
+peace        508
+thumb_up     504
+ok           503
+fist         502
+open_hand    502
+Name: count, dtype: int64
+
+Testing Data
+gesture
+ok           204
+fist         202
+thumb_up     202
+open_hand    201
+peace        201
+Name: count, dtype: int64

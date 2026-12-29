@@ -1,0 +1,41 @@
+Parameters:
+Neighbors: 5
+Accuracy: 0.26534653465346536
+Classes:
+['fist' 'ok' 'open_hand' 'peace' 'thumb_up']
+Confusion Matrix:
+[[ 91   0   0 111   0]
+ [ 67  44  19  74   0]
+ [ 63 121  17   0   0]
+ [ 71  20  29  81   0]
+ [140   0  27   0  35]]
+Classification Report:
+              precision    recall  f1-score   support
+
+        fist       0.21      0.45      0.29       202
+          ok       0.24      0.22      0.23       204
+   open_hand       0.18      0.08      0.12       201
+       peace       0.30      0.40      0.35       201
+    thumb_up       1.00      0.17      0.30       202
+
+    accuracy                           0.27      1010
+   macro avg       0.39      0.27      0.25      1010
+weighted avg       0.39      0.27      0.25      1010
+
+Training Data
+gesture
+fist         105
+thumb_up     101
+open_hand    100
+peace        100
+ok           100
+Name: count, dtype: int64
+
+Testing Data
+gesture
+ok           204
+fist         202
+thumb_up     202
+open_hand    201
+peace        201
+Name: count, dtype: int64

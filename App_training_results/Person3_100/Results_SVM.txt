@@ -1,0 +1,43 @@
+Parameters:
+Kernel: rbf
+C: 1.0
+
+Accuracy: 0.6247524752475248
+Classes:
+['fist' 'ok' 'open_hand' 'peace' 'thumb_up']
+Confusion Matrix:
+[[176  24   0   2   0]
+ [  1  63  83  53   4]
+ [  0  13 165   0  23]
+ [  0  27 115  32  27]
+ [  6   0   0   1 195]]
+Classification Report:
+              precision    recall  f1-score   support
+
+        fist       0.96      0.87      0.91       202
+          ok       0.50      0.31      0.38       204
+   open_hand       0.45      0.82      0.59       201
+       peace       0.36      0.16      0.22       201
+    thumb_up       0.78      0.97      0.86       202
+
+    accuracy                           0.62      1010
+   macro avg       0.61      0.63      0.59      1010
+weighted avg       0.61      0.62      0.59      1010
+
+Training Data
+gesture
+peace        105
+thumb_up     103
+ok           102
+fist         100
+open_hand    100
+Name: count, dtype: int64
+
+Testing Data
+gesture
+ok           204
+fist         202
+thumb_up     202
+open_hand    201
+peace        201
+Name: count, dtype: int64
