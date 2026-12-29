@@ -66,6 +66,7 @@ Modele są przygotowane poza aplikacją (`App_training_script`) i wczytywane w f
 
 ## Obsługa aplikacji
 **Rozpoznawanie gestów:** Wybierz model i pokaż dłoń do kamery.
+
 **Zbieranie danych:** Wybierz osobę w prawym górnym rogu ekranu oraz gest na dolnym pasku, a potem naciśnij przycisk nagrywania (ponowne wciśnięcie kończy zapisywanie).
 
 Dane trafiają do pliku: 
