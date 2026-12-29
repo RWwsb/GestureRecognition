@@ -37,7 +37,7 @@ p'_i = p_i - p_0, \quad i = 0, 1, \ldots, 20
 ## Klasyfikatory
 | Model | Zasada działania |
 | --- | --- |
-| SVM | Wyznaczenie granic klas z możliwie dużym marginesem |
+| SVM | Wyznacza granice klas z możliwie dużym marginesem |
 | k-NN | Przypisuje klasę na podstawie najbliższych próbek | 
 | Random Forest | Łączy wiele drzew decyzyjnych |
 
@@ -56,7 +56,7 @@ Modele są przygotowane poza aplikacją (`App_training_script`) i wczytywane w f
 
 ## Uruchomienie aplikacji
 1. Sklonuj repozytorium i otwórz katalog `App_code` w aplikacji Android Studio.
-2. Zweryfikuj czy folder `app/src/main/assets` zawiera pliki:
+2. Zweryfikuj, czy folder `app/src/main/assets` zawiera pliki:
    - `models/hand_landmarker.task`
    - `assetsModel/svm_model.onnx`
    - `assetsModel/knn_model.onnx`
@@ -67,6 +67,7 @@ Modele są przygotowane poza aplikacją (`App_training_script`) i wczytywane w f
 ## Obsługa aplikacji
 **Rozpoznawanie gestów:** Wybierz model i pokaż dłoń do kamery.
 **Zbieranie danych:** Wybierz osobę w prawym górnym rogu ekranu oraz gest na dolnym pasku, a potem naciśnij przycisk nagrywania (ponowne wciśnięcie kończy zapisywanie).
+
 Dane trafiają do pliku: 
 ```
 Android/data/com.example.gesturerecognition/files/Download/gesture_data.csv
