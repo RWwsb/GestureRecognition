@@ -1,21 +1,21 @@
 # Przeznaczenie
 Aplikacja rozpoznaje gesty jednej dłoni na żywo z tylnej kamery urządzenia. Umożliwia ona zbieranie próbek (punktów dłoni) do pliku CSV. Obsługiwane gesty to: `fist`, `open_hand`, `peace`, `thumb_up`, `ok`.
 
-#Cel i zakres
+## Cel i zakres
 Celem aplikacji jest rozpoznawanie gestów dłoni w czasie rzeczywistym. Zakres obejmuje pozyskanie obrazu, detekcję punktów charakterystycznych dłoni, zbieranie danych, klasyfikację jednym z trzech modeli oraz prezentację wyniku.
 
-#Wymagania
-## Funkcjonalne
+## Wymagania
+### Funkcjonalne
 - wyświetlanie podglądu z kamery wraz ze szkieletem dłoni
 - rozpoznawania pięciu gestów dłoni,
 - wybór klasyfikatora w trakcie działania,
 - nagrywanie próbek z przypisaniem osoby i gestu,
 - zapis próbek do pliku CSV
-## Niefunkcjonalne
+### Niefunkcjonalne
 - płynne działanie na klatkach obrazu,
 - działanie bez dostępu do sieci
 
-#Technologie
+## Technologie
 | Technologia | Zastosowanie |
 | --- | --- |
 | Kotlin | język implementacji |
@@ -24,16 +24,16 @@ Celem aplikacji jest rozpoznawanie gestów dłoni w czasie rzeczywistym. Zakres 
 | MediaPipe Hand Landmarker | wykrywanie punktów dłoni |
 | ONNX Runtime | uruchamianie klasyfikatorów |
 
-#Architektura
+## Architektura
 Aplikacja została podzielona na warstwy (foldery) w zależności od pełnionej funkcji. Folder `view` zawiera interfejs, `data` obsługuje klatki i dane, `classifie` modele oraz `utils` przetwarzanie, zapis i rysowanie punktów dłoni.
 
-#Przepływ danych
+## Przepływ danych
 Od każdego punktu dłoni, odejmowane są współrzędne nadgarstka, dzięki czemu cechy nie zależą od położenia dłoni w kadrze.
 ```math
 p'_i = p_i - p_0,
 ```
 
-#Klasyfikatory
+## Klasyfikatory
 | Model | Zasada działania |
 | SVM | Wyznaczenie granic klas z możliwie dużym marginesem |
 | k-NN | Przypisuje klasę na podstawie najbliższych próbek | 
@@ -41,7 +41,7 @@ p'_i = p_i - p_0,
 
 Modele są przygotowane poza aplikacją (`App_training_script`) i wczytywane w formacie ONNX. 
 
-#Struktura aplikacji
+## Struktura aplikacji
 | Plik | Rola |
 | --- | --- |
 | `MainActivity.kt` | punkt startowy aplikacji |
@@ -52,7 +52,7 @@ Modele są przygotowane poza aplikacją (`App_training_script`) i wczytywane w f
 | `utils/CsvWriter.kt` | normalizacja punktów i zapis CSV |
 | `utils/HandOverlay.kt` | rysowanie dłoni |
 
-#Uruchomienie aplikacji
+## Uruchomienie aplikacji
 1. Sklonuj repozytorium i otwórz katalog `App_code` w aplikacji Android Studio.
 2. Zweryfikuj czy folder `app/src/main/assets` posiada pliki:
    - `models/hand_landmarker.task`
@@ -62,7 +62,7 @@ Modele są przygotowane poza aplikacją (`App_training_script`) i wczytywane w f
 3. Uruchom aplikację na telefonie
 4. Zezwól na dostęp do kamery
 
-#Obsługa aplikacji
+## Obsługa aplikacji
 **Rozpoznawanie gestów:** Wybierz model i pokaż dłoń do kamery.
 **Zbieranie danych:** Wybierz osobą oraz gest w prawym górnym rogu ekranu, a potem naciśnij przycisk nagrywania (ponownie wciśnięcie kończy zapisywanie).
 Dane trafiają do pliku: 
