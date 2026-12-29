@@ -1,0 +1,71 @@
+# Przeznaczenie
+Aplikacja rozpoznaje gesty jednej dłoni na żywo z tylnej kamery urządzenia. Umożliwia ona zbieranie próbek (punktów dłoni) do pliku CSV. Obsługiwane gesty to: `fist`, `open_hand`, `peace`, `thumb_up`, `ok`.
+
+#Cel i zakres
+Celem aplikacji jest rozpoznawanie gestów dłoni w czasie rzeczywistym. Zakres obejmuje pozyskanie obrazu, detekcję punktów charakterystycznych dłoni, zbieranie danych, klasyfikację jednym z trzech modeli oraz prezentację wyniku.
+
+#Wymagania
+## Funkcjonalne
+- wyświetlanie podglądu z kamery wraz ze szkieletem dłoni
+- rozpoznawania pięciu gestów dłoni,
+- wybór klasyfikatora w trakcie działania,
+- nagrywanie próbek z przypisaniem osoby i gestu,
+- zapis próbek do pliku CSV
+## Niefunkcjonalne
+- płynne działanie na klatkach obrazu,
+- działanie bez dostępu do sieci
+
+#Technologie
+| Technologia | Zastosowanie |
+| --- | --- |
+| Kotlin | język implementacji |
+| Jetpack Compose | interfejs użytkownika |
+| CameraX | podgląd i analiza klatek |
+| MediaPipe Hand Landmarker | wykrywanie punktów dłoni |
+| ONNX Runtime | uruchamianie klasyfikatorów |
+
+#Architektura
+Aplikacja została podzielona na warstwy (foldery) w zależności od pełnionej funkcji. Folder `view` zawiera interfejs, `data` obsługuje klatki i dane, `classifie` modele oraz `utils` przetwarzanie, zapis i rysowanie punktów dłoni.
+
+#Przepływ danych
+Od każdego punktu dłoni, odejmowane są współrzędne nadgarstka, dzięki czemu cechy nie zależą od położenia dłoni w kadrze.
+```math
+p'_i = p_i - p_0,
+```
+
+#Klasyfikatory
+| Model | Zasada działania |
+| SVM | Wyznaczenie granic klas z możliwie dużym marginesem |
+| k-NN | Przypisuje klasę na podstawie najbliższych próbek | 
+| Random Forest | Łączy wiele drzew decyzyjnych |
+
+Modele są przygotowane poza aplikacją (`App_training_script`) i wczytywane w formacie ONNX. 
+
+#Struktura aplikacji
+| Plik | Rola |
+| --- | --- |
+| `MainActivity.kt` | punkt startowy aplikacji |
+| `view/Camera/CameraX.kt` | uprawnienia, interfejs, obsługa wyników |
+| `data/CameraAnalyzer/CameraAnalysis.kt` | przetwarzanie klatek |
+| `data/Landmarker.kt` | konfiguracja MediaPipe |
+| `classifier/modelClassifier.kt` | obsługa modeli ONNX |
+| `utils/CsvWriter.kt` | normalizacja punktów i zapis CSV |
+| `utils/HandOverlay.kt` | rysowanie dłoni |
+
+#Uruchomienie aplikacji
+1. Sklonuj repozytorium i otwórz katalog `App_code` w aplikacji Android Studio.
+2. Zweryfikuj czy folder `app/src/main/assets` posiada pliki:
+   - `models/hand_landmarker.task`
+   - `assetsModel/svm_model.onnx`
+   - `assetsModel/knn_model.onnx`
+   - `assetsModel/randomForest_model.onnx`
+3. Uruchom aplikację na telefonie
+4. Zezwól na dostęp do kamery
+
+#Obsługa aplikacji
+**Rozpoznawanie gestów:** Wybierz model i pokaż dłoń do kamery.
+**Zbieranie danych:** Wybierz osobą oraz gest w prawym górnym rogu ekranu, a potem naciśnij przycisk nagrywania (ponownie wciśnięcie kończy zapisywanie).
+Dane trafiają do pliku: 
+```
+Android/data/com.example.gesturerecognition/files/Download/gesture_data.csv
+```
