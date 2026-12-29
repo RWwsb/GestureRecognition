@@ -1,4 +1,5 @@
-# Przeznaczenie
+#GestureRecognition
+## Przeznaczenie
 Aplikacja rozpoznaje gesty jednej dłoni na żywo z tylnej kamery urządzenia. Umożliwia ona zbieranie próbek (punktów dłoni) do pliku CSV. Obsługiwane gesty to: `fist`, `open_hand`, `peace`, `thumb_up`, `ok`.
 
 ## Cel i zakres
@@ -6,14 +7,14 @@ Celem aplikacji jest rozpoznawanie gestów dłoni w czasie rzeczywistym. Zakres 
 
 ## Wymagania
 ### Funkcjonalne
-- wyświetlanie podglądu z kamery wraz ze szkieletem dłoni
-- rozpoznawania pięciu gestów dłoni,
+- wyświetlanie podglądu z kamery wraz ze szkieletem dłoni,
+- rozpoznawanie pięciu gestów dłoni,
 - wybór klasyfikatora w trakcie działania,
 - nagrywanie próbek z przypisaniem osoby i gestu,
-- zapis próbek do pliku CSV
+- zapis próbek do pliku CSV.
 ### Niefunkcjonalne
 - płynne działanie na klatkach obrazu,
-- działanie bez dostępu do sieci
+- działanie bez dostępu do sieci.
 
 ## Technologie
 | Technologia | Zastosowanie |
@@ -25,12 +26,12 @@ Celem aplikacji jest rozpoznawanie gestów dłoni w czasie rzeczywistym. Zakres 
 | ONNX Runtime | Uruchamianie klasyfikatorów |
 
 ## Architektura
-Aplikacja została podzielona na warstwy (foldery) w zależności od pełnionej funkcji. Folder `view` zawiera interfejs, `data` obsługuje klatki i dane, `classifier` modele oraz `utils` przetwarzanie, zapis i rysowanie punktów dłoni.
+Aplikacja została podzielona na warstwy (foldery) w zależności od pełnionej funkcji. Folder `view` zawiera interfejs, `data` obsługuje klatki i dane, `classifier` modele, a `utils` przetwarzanie, zapis i rysowanie punktów dłoni.
 
 ## Przepływ danych
-Od każdego punktu dłoni, odejmowane są współrzędne nadgarstka, dzięki czemu cechy nie zależą od położenia dłoni w kadrze.
+Od każdego punktu dłoni odejmowane są współrzędne nadgarstka, dzięki czemu cechy nie zależą od położenia dłoni w kadrze.
 ```math
-p'_i = p_i - p_0,
+p'_i = p_i - p_0, \quad i = 0, 1, \ldots, 20
 ```
 
 ## Klasyfikatory
@@ -55,7 +56,7 @@ Modele są przygotowane poza aplikacją (`App_training_script`) i wczytywane w f
 
 ## Uruchomienie aplikacji
 1. Sklonuj repozytorium i otwórz katalog `App_code` w aplikacji Android Studio.
-2. Zweryfikuj czy folder `app/src/main/assets` posiada pliki:
+2. Zweryfikuj czy folder `app/src/main/assets` zawiera pliki:
    - `models/hand_landmarker.task`
    - `assetsModel/svm_model.onnx`
    - `assetsModel/knn_model.onnx`
@@ -65,7 +66,7 @@ Modele są przygotowane poza aplikacją (`App_training_script`) i wczytywane w f
 
 ## Obsługa aplikacji
 **Rozpoznawanie gestów:** Wybierz model i pokaż dłoń do kamery.
-**Zbieranie danych:** Wybierz osobą w prawym górnym rogu ekranu oraz gest na dolnym pasku, a potem naciśnij przycisk nagrywania (ponownie wciśnięcie kończy zapisywanie).
+**Zbieranie danych:** Wybierz osobę w prawym górnym rogu ekranu oraz gest na dolnym pasku, a potem naciśnij przycisk nagrywania (ponowne wciśnięcie kończy zapisywanie).
 Dane trafiają do pliku: 
 ```
 Android/data/com.example.gesturerecognition/files/Download/gesture_data.csv
