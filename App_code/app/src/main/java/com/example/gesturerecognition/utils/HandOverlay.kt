@@ -1,0 +1,120 @@
+/*
+ * Copyright 2022 The TensorFlow Authors. All Rights Reserved.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *             http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.google.mediapipe.examples.handlandmarker
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.util.AttributeSet
+import android.view.View
+import androidx.core.content.ContextCompat
+import com.google.mediapipe.tasks.vision.core.RunningMode
+import com.google.mediapipe.tasks.vision.handlandmarker.HandLandmarker
+import com.google.mediapipe.tasks.vision.handlandmarker.HandLandmarkerResult
+import kotlin.math.max
+import kotlin.math.min
+
+class OverlayView(context: Context?, attrs: AttributeSet?) :
+    View(context, attrs) {
+
+    private var results: HandLandmarkerResult? = null
+    private var linePaint = Paint()
+    private var pointPaint = Paint()
+
+    private var scaleFactor: Float = 1f
+    private var imageWidth: Int = 1
+    private var imageHeight: Int = 1
+
+    private val landmark_pointSize = 16F
+    private val landmark_lineSize = 12F
+
+    init {
+        initPaints()
+    }
+
+    private fun initPaints() {
+        pointPaint.color = Color.YELLOW
+        pointPaint.strokeCap = Paint.Cap.ROUND
+        pointPaint.strokeWidth = landmark_pointSize
+        pointPaint.style = Paint.Style.FILL
+
+        linePaint.color = Color.RED
+        linePaint.strokeWidth = landmark_lineSize
+        linePaint.style = Paint.Style.STROKE
+    }
+
+    override fun draw(canvas: Canvas) {
+        super.draw(canvas)
+
+        // Compute centering offsets — needed because PreviewView uses FILL_CENTER,
+        // which crops/centers the scaled image rather than pinning it to the top-left.
+        val scaledImageWidth = imageWidth * scaleFactor
+        val scaledImageHeight = imageHeight * scaleFactor
+        val offsetX = (width - scaledImageWidth) / 2f
+        val offsetY = (height - scaledImageHeight) / 2f
+
+        results?.let { handLandmarkerResult ->
+            for (landmark in handLandmarkerResult.landmarks()) {
+                //landmark drawing is seperate to make the points appear above lines due to the call order of drawing canvas
+                HandLandmarker.HAND_CONNECTIONS.forEach {
+                    canvas.drawLine(
+                        landmark.get(it!!.start()).x() * imageWidth * scaleFactor + offsetX,
+                        landmark.get(it.start()).y() * imageHeight * scaleFactor + offsetY,
+                        landmark.get(it.end()).x() * imageWidth * scaleFactor + offsetX,
+                        landmark.get(it.end()).y() * imageHeight * scaleFactor + offsetY,
+                        linePaint
+                    )
+                }
+                for (landmark in handLandmarkerResult.landmarks()) {
+                    for (normalizedLandmark in landmark) {
+                        canvas.drawPoint(
+                            normalizedLandmark.x() * imageWidth * scaleFactor + offsetX,
+                            normalizedLandmark.y() * imageHeight * scaleFactor + offsetY,
+                            pointPaint
+                        )
+                    }
+                }
+            }
+        }
+    }
+        fun setResults(
+            handLandmarkerResults: HandLandmarkerResult,
+            imageHeight: Int,
+            imageWidth: Int,
+            runningMode: RunningMode = RunningMode.IMAGE
+        ) {
+            results = handLandmarkerResults
+
+            this.imageHeight = imageHeight
+            this.imageWidth = imageWidth
+
+            scaleFactor = when (runningMode) {
+                RunningMode.IMAGE,
+                RunningMode.VIDEO -> {
+                    min(width * 1f / imageWidth, height * 1f / imageHeight)
+                }
+
+                RunningMode.LIVE_STREAM -> {
+                    // PreviewView is in FILL_START mode. So we need to scale up the
+                    // landmarks to match with the size that the captured images will be
+                    // displayed.
+                    max(width * 1f / imageWidth, height * 1f / imageHeight)
+                }
+            }
+            invalidate()
+        }
+    }
