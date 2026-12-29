@@ -1,4 +1,4 @@
-#GestureRecognition
+# GestureRecognition
 ## Przeznaczenie
 Aplikacja rozpoznaje gesty jednej dłoni na żywo z tylnej kamery urządzenia. Umożliwia ona zbieranie próbek (punktów dłoni) do pliku CSV. Obsługiwane gesty to: `fist`, `open_hand`, `peace`, `thumb_up`, `ok`.
 
