@@ -18,11 +18,11 @@ Celem aplikacji jest rozpoznawanie gestów dłoni w czasie rzeczywistym. Zakres 
 ## Technologie
 | Technologia | Zastosowanie |
 | --- | --- |
-| Kotlin | język implementacji |
-| Jetpack Compose | interfejs użytkownika |
-| CameraX | podgląd i analiza klatek |
-| MediaPipe Hand Landmarker | wykrywanie punktów dłoni |
-| ONNX Runtime | uruchamianie klasyfikatorów |
+| Kotlin | Język implementacji |
+| Jetpack Compose | Interfejs użytkownika |
+| CameraX | Podgląd i analiza klatek |
+| MediaPipe Hand Landmarker | Wykrywanie punktów dłoni |
+| ONNX Runtime | Uruchamianie klasyfikatorów |
 
 ## Architektura
 Aplikacja została podzielona na warstwy (foldery) w zależności od pełnionej funkcji. Folder `view` zawiera interfejs, `data` obsługuje klatki i dane, `classifier` modele oraz `utils` przetwarzanie, zapis i rysowanie punktów dłoni.
@@ -45,13 +45,13 @@ Modele są przygotowane poza aplikacją (`App_training_script`) i wczytywane w f
 ## Struktura aplikacji
 | Plik | Rola |
 | --- | --- |
-| `MainActivity.kt` | punkt startowy aplikacji |
-| `view/Camera/CameraX.kt` | uprawnienia, interfejs, obsługa wyników |
-| `data/CameraAnalyzer/CameraAnalysis.kt` | przetwarzanie klatek |
-| `data/Landmarker.kt` | konfiguracja MediaPipe |
-| `classifier/modelClassifier.kt` | obsługa modeli ONNX |
-| `utils/CsvWriter.kt` | normalizacja punktów i zapis CSV |
-| `utils/HandOverlay.kt` | rysowanie dłoni |
+| `MainActivity.kt` | Punkt startowy aplikacji |
+| `view/Camera/CameraX.kt` | Uprawnienia, interfejs, obsługa wyników |
+| `data/CameraAnalyzer/CameraAnalysis.kt` | Przetwarzanie klatek |
+| `data/Landmarker.kt` | Konfiguracja MediaPipe |
+| `classifier/modelClassifier.kt` | Obsługa modeli ONNX |
+| `utils/CsvWriter.kt` | Normalizacja punktów i zapis CSV |
+| `utils/HandOverlay.kt` | Rysowanie dłoni |
 
 ## Uruchomienie aplikacji
 1. Sklonuj repozytorium i otwórz katalog `App_code` w aplikacji Android Studio.
